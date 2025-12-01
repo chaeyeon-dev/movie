@@ -1,0 +1,196 @@
+package hw_4;
+
+import java.awt.EventQueue;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import javax.swing.JTextField;
+import java.awt.Color;
+import javax.swing.UIManager;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
+public class Ls06 {
+
+    private JFrame frame;
+    private JTextField textField;
+    private JTextField textField_1;
+    private JTextField textField_2;
+    private JTextField textField_3;
+    private JTextField textField_4;
+    private JTextField textField_5;
+
+    /**
+     * Launch the application.
+     */
+    public static void main(String[] args) {
+        EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                try {
+                    Ls06 window = new Ls06();
+                    window.frame.setVisible(true);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+
+    /**
+     * Create the application.
+     */
+    public Ls06() {
+        initialize();
+    }
+
+    /**
+     * Initialize the contents of the frame.
+     */
+    private void initialize() {
+        frame = new JFrame();
+        frame.setTitle("로그인");
+        frame.setBounds(100, 100, 450, 300);
+        frame.setLocationRelativeTo(null);
+        frame.setResizable(false);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.getContentPane().setLayout(null);
+        
+                JPanel signUpPage = new JPanel();
+                signUpPage.setBounds(0, 0, 436, 263);
+                frame.getContentPane().add(signUpPage);
+                signUpPage.setLayout(null);
+                
+                        JButton btnBackToStart = new JButton("뒤로가기");
+                        btnBackToStart.setBounds(116, 232, 173, 21);
+                        signUpPage.add(btnBackToStart);
+                        
+                                JLabel lblName = new JLabel("이름");
+                                lblName.setBounds(55, 36, 50, 15);
+                                signUpPage.add(lblName);
+                                
+                                        textField_4 = new JTextField();
+                                        textField_4.setColumns(10);
+                                        textField_4.setBounds(129, 33, 96, 21);
+                                        signUpPage.add(textField_4);
+                                        
+                                                JLabel lblNewLabel = new JLabel("아이디");
+                                                lblNewLabel.setBounds(55, 82, 50, 15);
+                                                signUpPage.add(lblNewLabel);
+                                                
+                                                        textField_2 = new JTextField();
+                                                        textField_2.setBounds(129, 79, 96, 21);
+                                                        signUpPage.add(textField_2);
+                                                        textField_2.setColumns(10);
+                                                        
+                                                                JLabel lblNewLabel_1 = new JLabel("비밀번호");
+                                                                lblNewLabel_1.setBounds(55, 131, 84, 15);
+                                                                signUpPage.add(lblNewLabel_1);
+                                                                
+                                                                        textField_3 = new JTextField();
+                                                                        textField_3.setColumns(10);
+                                                                        textField_3.setBounds(129, 128, 96, 21);
+                                                                        signUpPage.add(textField_3);
+                                                                        
+                                                                                JLabel lblNewLabel_1_1 = new JLabel("전화번호");
+                                                                                lblNewLabel_1_1.setBounds(55, 162, 84, 15);
+                                                                                signUpPage.add(lblNewLabel_1_1);
+                                                                                
+                                                                                        textField_5 = new JTextField();
+                                                                                        textField_5.setColumns(10);
+                                                                                        textField_5.setBounds(129, 159, 96, 21);
+                                                                                        signUpPage.add(textField_5);
+                                                                                        
+                                                                                        JButton btnNewButton_2 = new JButton("중복체크");
+                                                                                        btnNewButton_2.setBounds(239, 78, 91, 23);
+                                                                                        signUpPage.add(btnNewButton_2);
+                                                                                        
+                                                                                                signUpPage.setVisible(false);
+                                                                                                
+                                                                                                        // Action listener for "뒤로가기" button to switch back to startPage
+                                                                                                        btnBackToStart.addActionListener(new ActionListener() {
+                                                                                                            public void actionPerformed(ActionEvent e) {
+                                                                                                                JOptionPane.showMessageDialog(frame, "회원가입을 축하드립니다.");
+                                                                                                                frame.setTitle("로그인");  // Update title when switching back to startPage
+                                                                                                                signUpPage.setVisible(false);
+                                                                                                                startPage.setVisible(true);
+                                                                                                            }
+                                                                                                        });
+
+        JPanel startPage = new JPanel();
+        startPage.setBounds(0, 0, 436, 263);
+        frame.getContentPane().add(startPage);
+        startPage.setLayout(null);
+
+        JButton btnNext = new JButton("로그인");
+        btnNext.setBounds(312, 71, 112, 97);
+        startPage.add(btnNext);
+
+        textField = new JTextField();
+        textField.setBounds(88, 83, 198, 28);
+        startPage.add(textField);
+        textField.setColumns(10);
+
+        textField_1 = new JTextField();
+        textField_1.setColumns(10);
+        textField_1.setBounds(88, 140, 198, 28);
+        startPage.add(textField_1);
+
+        JButton btnNewButton = new JButton("비밀번호 찾기");
+        btnNewButton.setBackground(new Color(240, 240, 240));
+        btnNewButton.setBounds(33, 210, 126, 23);
+        startPage.add(btnNewButton);
+
+        JButton btnNewButton_1 = new JButton("회원가입");
+        btnNewButton_1.setBackground(UIManager.getColor("Button.background"));
+        btnNewButton_1.setBounds(171, 210, 126, 23);
+        startPage.add(btnNewButton_1);
+
+        JLabel lblpw = new JLabel("password");
+        lblpw.setBounds(12, 146, 72, 15);
+        startPage.add(lblpw);
+
+        JLabel lbid = new JLabel("ID");
+        lbid.setBounds(52, 89, 72, 15);
+        startPage.add(lbid);
+
+        JPanel endPage = new JPanel();
+        endPage.setBounds(0, 0, 436, 263);
+        frame.getContentPane().add(endPage);
+        endPage.setLayout(null);
+
+        JButton btnBefore = new JButton("GO TO LAST");
+        btnBefore.setBounds(232, 47, 173, 170);
+        endPage.add(btnBefore);
+
+        endPage.setVisible(false);
+
+        // Action listener for "로그인" button to switch to endPage
+        btnNext.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                frame.setTitle("로그인 성공");  // Update title when switching to endPage
+                startPage.setVisible(false);
+                endPage.setVisible(true);
+            }
+        });
+
+        // Action listener for "회원가입" button to switch to signUpPage
+        btnNewButton_1.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                frame.setTitle("회원가입");  // Update title when switching to signUpPage
+                startPage.setVisible(false);
+                signUpPage.setVisible(true);
+            }
+        });
+
+        // Action listener for "GO TO LAST" button to switch back to startPage
+        btnBefore.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                frame.setTitle("로그인");  // Update title when switching back to startPage
+                endPage.setVisible(false);
+                startPage.setVisible(true);
+            }
+        });
+    }
+}

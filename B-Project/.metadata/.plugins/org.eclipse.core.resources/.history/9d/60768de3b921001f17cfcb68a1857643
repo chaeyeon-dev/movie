@@ -1,0 +1,9 @@
+package basic.stream;
+
+public class Saram {
+	
+	
+	private int name;
+	private int age;
+	private int gender;
+}

@@ -1,0 +1,16 @@
+package basic.lambda;
+
+import lombok.Getter;
+
+@Getter
+public class Person {
+
+	private String name;
+	private int age;
+	private int gender;
+	
+	
+	
+	
+	
+}

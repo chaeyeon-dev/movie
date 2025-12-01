@@ -1,0 +1,79 @@
+package Event;
+
+import java.awt.Color;
+import java.awt.EventQueue;
+
+import javax.swing.JFrame;
+import javax.swing.JButton;
+import java.awt.Font;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import java.awt.SystemColor;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
+public class ButtomEvent {
+
+	private JFrame frmButtomevent;
+
+	/**
+	 * Launch the application.
+	 */
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					ButtomEvent window = new ButtomEvent();
+					window.frmButtomevent.setLocation(2600,250);
+					window.frmButtomevent.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+
+	/**
+	 * Create the application.
+	 */
+	public ButtomEvent() {
+		initialize();
+	}
+
+	/**
+	 * Initialize the contents of the frame.
+	 */
+	private void initialize() {
+		frmButtomevent = new JFrame();
+		frmButtomevent.setTitle("ButtomEvent");
+		frmButtomevent.setBounds(100, 100, 450, 300);
+		frmButtomevent.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		frmButtomevent.getContentPane().setLayout(null);
+		
+		JButton btnAction = new JButton("Action");
+		btnAction.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseEntered(MouseEvent e) {
+				btnAction.setBackground(Color.RED);
+			}
+		});
+		btnAction.setBackground(SystemColor.activeCaption);
+		btnAction.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				String str = btnAction.getText();
+				System.out.println(str);
+				
+				
+				if(str.equals("Action")) {
+					btnAction.setText("액션");
+				}else {
+					btnAction.setText("Action");
+				}
+				
+			}
+		});
+		btnAction.setFont(new Font("굴림", Font.BOLD, 20));
+		btnAction.setBounds(145, 80, 113, 69);
+		frmButtomevent.getContentPane().add(btnAction);
+	}
+}

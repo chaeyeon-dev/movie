@@ -1,0 +1,134 @@
+package gui.builder.db;
+
+import java.awt.EventQueue;
+
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
+import java.awt.BorderLayout;
+import javax.swing.JTextField;
+
+import gui.builder.app.SimpleCalc;
+
+import java.awt.Font;
+import javax.swing.JButton;
+import javax.swing.ImageIcon;
+import javax.swing.JPasswordField;
+import java.awt.event.ActionListener;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.awt.event.ActionEvent;
+
+public class DBLogin {
+
+	private JFrame frame;
+	private JTextField tfID;
+	private JPasswordField pw;
+	private Connection conn;
+
+	/**
+	 * Launch the application.
+	 */
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					DBLogin window = new DBLogin();
+					window.frame.setLocation(200,200);
+					window.frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+
+	/**
+	 * Create the application.
+	 */
+	public DBLogin() {
+		initialize();
+		conn = DB.init();
+	}
+
+	/**
+	 * Initialize the contents of the frame.
+	 */
+	private void initialize() {
+		frame = new JFrame();
+		frame.setBounds(100, 100, 450, 300);
+		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		frame.getContentPane().setLayout(null);
+		
+		JLabel lblNewLabel = new JLabel("ID   :");
+		lblNewLabel.setFont(new Font("굴림", Font.PLAIN, 18));
+		lblNewLabel.setBounds(145, 51, 50, 32);
+		frame.getContentPane().add(lblNewLabel);
+		
+		tfID = new JTextField();
+		tfID.setFont(new Font("굴림", Font.PLAIN, 18));
+		tfID.setBounds(201, 51, 184, 32);
+		frame.getContentPane().add(tfID);
+		tfID.setColumns(10);
+		
+		JLabel lblPw = new JLabel("PW :");
+		lblPw.setFont(new Font("굴림", Font.PLAIN, 18));
+		lblPw.setBounds(145, 110, 50, 32);
+		frame.getContentPane().add(lblPw);
+		
+		JButton btnNewButton = new JButton("로그인");
+		btnNewButton.addActionListener(new ActionListener() {
+			
+			public void actionPerformed(ActionEvent e) {
+				try {
+					String sql = "SELECT * FROM studnet_info WHERE name=? AND password=? ";
+					PreparedStatement pstmt = conn.prepareStatement(sql);
+					pstmt.setString(1, tfID.getText());
+					pstmt.setString(2, pw.getText());
+					
+					ResultSet rs = pstmt.executeQuery();
+					
+					while(rs.next()) {
+						int id = rs.getInt(1);
+						System.out.println(id);
+					}
+					
+					if(rs.next()) {
+						int id = rs.getInt(1);
+						String name = rs.getString("name");
+						
+						System.out.println(id + " - " + name);
+						JOptionPane.showConfirmDialog(frame, "아이디와 패스워드가 일치합니다.");
+						
+						SimpleCalc calc = new SimpleCalc();
+						calc.getframe.setLocation(250,200);
+						calc.getframe.setVisible(true);
+						
+						frame.setVisible(false);
+						
+					}else {
+						JOptionPane.showConfirmDialog(frame, "아이디와 패스워드가 일치하지 않습니다.");
+					}
+					
+				} catch (SQLException e1) {
+					e1.printStackTrace();
+				}
+			}
+		});
+		btnNewButton.setFont(new Font("굴림", Font.BOLD, 18));
+		btnNewButton.setBounds(201, 171, 184, 45);
+		frame.getContentPane().add(btnNewButton);
+		
+		JLabel lblNewLabel_1 = new JLabel("");
+		lblNewLabel_1.setIcon(new ImageIcon(DBLogin.class.getResource("/gui/builder/imges/logo.png")));
+		lblNewLabel_1.setBounds(28, 51, 88, 91);
+		frame.getContentPane().add(lblNewLabel_1);
+		
+		pw = new JPasswordField();
+		pw.setBounds(201, 112, 184, 32);
+		frame.getContentPane().add(pw);
+	}
+}

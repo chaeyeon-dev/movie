@@ -1,0 +1,22 @@
+package basic.lambda;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+
+public class LambdaEx1 {
+	public static void main(String[] args) {
+		List<String> list1 = new ArrayList<String>();
+		list1.add("aaa");
+		list1.add("ccc");
+		list1.add("ddd");
+		list1.add("bbb");
+		
+		System.out.println(list1);
+		
+		
+	}
+
+}
